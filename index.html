@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Growth Repository</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1>Frontend Growth Repository</h1>
+        <p class="subtitle">Seu painel de evolução de júnior para pleno.</p>
+        <nav id="main-nav" class="nav-list">
+          <button data-nav="dashboard">Dashboard</button>
+          <button data-nav="roadmap">Roadmap</button>
+          <button data-nav="prompts">Prompts</button>
+          <button data-nav="notes">Anotações</button>
+          <button data-nav="blog">Blog</button>
+          <button data-nav="podcasts">Podcasts</button>
+          <button data-nav="review">Revisão</button>
+          <button data-nav="data">Dados</button>
+        </nav>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <input id="global-search" type="search" placeholder="Busca global: semanas, fontes, prompts, anotações, posts, podcasts" />
+          <select id="filter-axis"></select>
+          <select id="filter-status"></select>
+          <select id="filter-week"></select>
+        </header>
+
+        <section id="search-results" class="section hidden">
+          <h2>Resultados da busca global</h2>
+          <div id="search-results-content" class="cards-grid"></div>
+        </section>
+
+        <section id="dashboard" class="section">
+          <h2>Dashboard</h2>
+          <div id="dashboard-cards" class="cards-grid"></div>
+          <div class="split-grid">
+            <article class="card" id="next-action"></article>
+            <article class="card" id="current-week"></article>
+          </div>
+          <div class="actions-row">
+            <button class="btn-primary" data-jump="roadmap">Ir para Roadmap</button>
+            <button data-jump="prompts">Abrir Prompts</button>
+            <button data-jump="notes">Abrir Anotações</button>
+          </div>
+        </section>
+
+        <section id="roadmap" class="section hidden">
+          <h2>Roadmap de 12 Semanas</h2>
+          <div id="roadmap-list" class="stack"></div>
+        </section>
+
+        <section id="prompts" class="section hidden">
+          <h2>Prompts NotebookLM</h2>
+          <div id="prompts-list" class="cards-grid"></div>
+        </section>
+
+        <section id="notes" class="section hidden">
+          <h2>Minhas Anotações</h2>
+          <form id="note-form" class="card form-grid">
+            <input type="hidden" id="note-id" />
+            <input id="note-title" placeholder="Título" required />
+            <input id="note-topic" placeholder="Tema" required />
+            <select id="note-week"></select>
+            <select id="note-status">
+              <option>Rascunho</option>
+              <option>Revisar</option>
+              <option>Consolidado</option>
+            </select>
+            <input id="note-tags" placeholder="Tags separadas por vírgula" />
+            <textarea id="note-content" rows="5" placeholder="Conteúdo da anotação" required></textarea>
+            <button class="btn-primary" type="submit">Salvar anotação</button>
+          </form>
+          <div class="filters-inline">
+            <input id="note-search" type="search" placeholder="Buscar anotações" />
+            <select id="note-filter-week"></select>
+            <select id="note-filter-status"></select>
+          </div>
+          <div id="notes-list" class="stack"></div>
+        </section>
+
+        <section id="blog" class="section hidden">
+          <h2>Posts do Blog</h2>
+          <div id="blog-list" class="stack"></div>
+        </section>
+
+        <section id="podcasts" class="section hidden">
+          <h2>Podcasts</h2>
+          <div id="podcasts-list" class="stack"></div>
+        </section>
+
+        <section id="review" class="section hidden">
+          <h2>Revisão Ativa</h2>
+          <button id="generate-review" class="btn-primary">Gerar perguntas sugeridas</button>
+          <div id="review-list" class="stack"></div>
+        </section>
+
+        <section id="data" class="section hidden">
+          <h2>Dados</h2>
+          <div class="card actions-row">
+            <button id="export-data" class="btn-primary">Exportar dados</button>
+            <button id="open-import">Importar dados</button>
+            <button id="reset-data" class="btn-danger">Resetar dados</button>
+          </div>
+          <textarea id="export-output" rows="12" readonly placeholder="JSON exportado aparece aqui"></textarea>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="import-modal">
+      <form method="dialog" class="form-grid">
+        <h3>Importar dados</h3>
+        <textarea id="import-input" rows="12" placeholder="Cole o JSON aqui"></textarea>
+        <div class="actions-row">
+          <button type="button" id="confirm-import" class="btn-primary">Importar</button>
+          <button>Fechar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

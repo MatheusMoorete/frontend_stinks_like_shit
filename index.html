@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Frontend Growth Repository</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Frontend Growth Repository</h1>
+        <p>Roadmap simples para evoluir de júnior para pleno. Clique em uma etapa para ver o que estudar e copiar prompts.</p>
+        <div class="stats">
+          <div class="stat"><span id="done-count">0</span><small>Semanas concluídas</small></div>
+          <div class="stat"><span>12</span><small>Total</small></div>
+          <div class="stat"><span id="copied-count">0</span><small>Prompts copiados</small></div>
+        </div>
+      </header>
+
+      <section class="layout">
+        <section>
+          <h2>Roadmap</h2>
+          <div id="roadmap" class="roadmap"></div>
+        </section>
+
+        <aside id="details" class="details card">
+          <p class="muted">Selecione uma semana no roadmap.</p>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
